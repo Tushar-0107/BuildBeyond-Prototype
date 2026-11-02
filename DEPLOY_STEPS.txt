@@ -1,0 +1,19 @@
+BUILDBEYOND — MAC + CHROME + GITHUB + VERCEL
+
+WHAT THIS ZIP IS
+The latest Editorial Blue interactive STATIC prototype: students, mentors, organizers, businesses, charts, evidence and pitch-room demonstrations. No real shared database or live login.
+
+IMPORTANT: Upload EXTRACTED files to GitHub, not this ZIP.
+
+1. Mac Finder > Downloads: double-click this ZIP. Open extracted folder.
+2. Open Chrome > https://github.com/Tushar-0107/BuildBeyond (or your desired repo).
+3. On repository Code tab select Add file > Upload files.
+4. In Finder select ALL extracted individual files (index.html, app.js, styles.css, favicon.svg, vercel.json, README.md, DEPLOY_STEPS.txt) and drag them into the GitHub upload area. Do not upload the ZIP; do not upload the containing folder as a single ZIP.
+5. Scroll to bottom > Commit changes > Commit directly to main (if available) > Commit changes.
+6. Refresh GitHub repo: index.html, app.js, styles.css, favicon.svg, vercel.json should appear alongside any old zip; you can delete old zip later.
+7. Open https://vercel.com/dashboard and choose your connected BuildBeyond project (to KEEP existing URL). If no project exists, open https://vercel.com/new and Import the GitHub repository.
+8. Project Settings > Build and Deployment: Framework Preset = Other; Root Directory = ./; Build Command = blank (override enabled); Output Directory = . (dot); Install Command = blank. Save changed settings.
+9. Deployments: if GitHub upload triggered a new deployment, use the latest; otherwise create/redeploy a deployment from main after settings are saved.
+10. Visit production URL. Check Student, Mentor, Organizer, Business. If still 404, ensure index.html is at repository root and Output Directory is . (not site).
+
+This ZIP contains static demo only. For production authentication/database and secure multi-user workflow use separate Supabase-enabled Next.js source.
