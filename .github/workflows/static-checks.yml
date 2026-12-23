@@ -22,10 +22,12 @@ jobs:
           test -f index.html
           test -f styles.css
           test -f enhancements.css
+          test -f workspace-polish.css
           test -f app.js
           test -f enhancements.js
           grep -q 'enhancements.css' index.html
           grep -q 'enhancements.js' index.html
+          grep -q 'workspace-polish.css' index.html
       - name: Ensure header does not render a persistent search bar
         run: |
           ! grep -q 'Search projects, teams, milestones' app.js
@@ -39,3 +41,17 @@ jobs:
           grep -q 'evidenceVersions' app.js
           grep -q 'reviewHistory' app.js
           grep -q 'data-compare-project' app.js
+
+      - name: Check student board and notification interaction guards
+        run: |
+          grep -q 'function kanbanBoard' app.js
+          grep -q 'function moveMilestoneStage' app.js
+          grep -q "target==='reported'&&!String(m.evidence||'').trim()" app.js
+          grep -q "m.status==='verified'" app.js
+          grep -q "mark-notifications-read" app.js
+          grep -q "data-kanban-drop" app.js
+      - name: Check design audit documentation
+        run: |
+          test -f AUDIT_REPORT.md
+          grep -q 'Astryx compatibility decision' AUDIT_REPORT.md
+          grep -q 'buildbeyond_product_v18' WORKSPACE_INVENTORY.md
