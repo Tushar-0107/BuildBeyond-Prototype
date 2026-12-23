@@ -558,3 +558,24 @@ html,body{background:var(--bg);color:var(--ink)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #365C91;outline-offset:3px}
 @media(max-width:900px){.sidebar{background:#222B39}}
 @media(prefers-reduced-motion:reduce){.nav-btn,.btn{transition:none!important}}
+
+
+/* Unslop polish — role clarity, hierarchy and responsive fit. */
+.preview-label{display:inline-flex;align-items:center;min-height:27px;padding:0 9px;border:1px solid #D9D5CD;border-radius:6px;background:#F8F6F1;color:#687586;font-size:9px;font-weight:800;letter-spacing:1.05px;white-space:nowrap}
+.rolebox{gap:10px}
+.role-select{padding:3px;gap:2px}
+.role-select button{min-height:35px;padding:8px 12px;transition:background-color .14s,color .14s}
+.role-select button:focus-visible{outline:2px solid #365C91;outline-offset:2px}
+.card-head{margin-bottom:16px}
+.card{border-radius:12px}
+.page-top{margin-bottom:22px}
+.sub{line-height:1.6}
+.task,.suggestion,.mentor-card,.small-card,.case{border-radius:11px}
+@media(max-width:630px){
+ .rolebox{gap:6px;justify-content:flex-end;min-width:0}
+ .preview-label{font-size:8px;letter-spacing:.65px;padding:0 6px;min-height:24px}
+ .role-select{max-width:calc(100vw - 112px);overflow-x:auto;scrollbar-width:none}
+ .role-select::-webkit-scrollbar{display:none}
+ .role-select button{min-height:33px;padding:7px 9px;font-size:10px}
+}
+@media(max-width:390px){.preview-label{display:none}.role-select{max-width:calc(100vw - 82px)}}
