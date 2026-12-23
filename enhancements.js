@@ -5,7 +5,7 @@ const root=document.documentElement;
 const saved=localStorage.getItem(KEY);
 if(saved==='midnight'||saved==='editorial')root.dataset.bbTheme=saved==='midnight'?'midnight':'editorial';
 const app=document.getElementById('app');
-let panel=null,searchTimer=null;
+let panel=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const close=()=>{panel?.remove();panel=null;document.removeEventListener('keydown',panelKeys)};
 function panelKeys(e){if(e.key==='Escape')close()}
@@ -29,18 +29,20 @@ function renderNotices(target){
  const rows=[...document.querySelectorAll('.simple-item,.activity-item,.timeline-item')].slice(0,12);
  target.innerHTML=rows.length?rows.map(el=>'<div class="bb-notice">'+esc(el.textContent.trim())+'</div>').join(''):'<div class="bb-empty">No recent activity is visible in this workspace yet.</div>';
 }
+function setTheme(theme){root.dataset.bbTheme=theme;localStorage.setItem(KEY,theme);const b=document.querySelector('[data-bb="theme"]');if(b){const label=b.querySelector('[data-bb-theme-label]');if(label)label.textContent=theme==='midnight'?'Light theme':'Dark theme';b.setAttribute('aria-label',theme==='midnight'?'Switch to light theme':'Switch to dark theme');b.title=theme==='midnight'?'Switch to light theme':'Switch to dark theme';}}
 function installTools(){
  const top=document.querySelector('.topbar .rolebox');if(!top||top.querySelector('.bb-tools'))return;
  const tools=document.createElement('div');tools.className='bb-tools';
- tools.innerHTML='<button class="bb-tool" type="button" data-bb="search" aria-label="Search workspace" title="Search (Ctrl/⌘ K)">⌕ <span class="bb-tool-label">Search</span><kbd>⌘ K</kbd></button><button class="bb-tool" type="button" data-bb="notifications" aria-label="Open activity and notifications" title="Activity">♧</button><button class="bb-tool" type="button" data-bb="theme" aria-label="Switch theme" title="Switch theme">◐ <span class="bb-tool-label">Theme</span></button><button class="bb-tool" type="button" data-bb="sidebar" aria-label="Toggle sidebar" title="Toggle sidebar">☷</button>';
+ tools.innerHTML='<button class="bb-tool" type="button" data-bb="notifications" aria-label="Open activity and notifications" title="Activity">♧ <span class="bb-tool-label">Activity</span></button><button class="bb-tool" type="button" data-bb="theme" aria-label="Switch theme" title="Switch colour theme">◐ <span class="bb-tool-label" data-bb-theme-label>Dark theme</span></button>';
  top.prepend(tools);
- tools.addEventListener('click',e=>{const b=e.target.closest('[data-bb]');if(!b)return;const a=b.dataset.bb;if(a==='search')openPanel('search');if(a==='notifications')openPanel('notifications');if(a==='theme'){root.dataset.bbTheme=root.dataset.bbTheme==='midnight'?'editorial':'midnight';localStorage.setItem(KEY,root.dataset.bbTheme);b.setAttribute('aria-label',root.dataset.bbTheme==='midnight'?'Switch to Editorial Blue':'Switch to Midnight Workshop');}if(a==='sidebar'){document.body.classList.toggle('bb-sidebar-collapsed');localStorage.setItem('buildbeyond-sidebar-collapsed',document.body.classList.contains('bb-sidebar-collapsed')?'1':'0')}});
+ tools.addEventListener('click',e=>{const b=e.target.closest('[data-bb]');if(!b)return;const a=b.dataset.bb;if(a==='notifications')openPanel('notifications');if(a==='theme'){setTheme(root.dataset.bbTheme==='midnight'?'editorial':'midnight');}});
 }
 function boot(){
- if(localStorage.getItem('buildbeyond-sidebar-collapsed')==='1')document.body.classList.add('bb-sidebar-collapsed');
+ setTheme(root.dataset.bbTheme==='midnight'?'midnight':'editorial');
  installTools();
+ setTheme(root.dataset.bbTheme==='midnight'?'midnight':'editorial');
  const observer=new MutationObserver(()=>installTools());observer.observe(app,{childList:true,subtree:true});
- document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPanel('search')}});
+ 
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
