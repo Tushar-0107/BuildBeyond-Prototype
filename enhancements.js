@@ -35,6 +35,7 @@ function installTools(){
  const tools=document.createElement('div');tools.className='bb-tools';
  tools.innerHTML='<button class="bb-tool bb-theme-toggle" type="button" data-bb="theme" aria-label="Switch to dark mode" title="Switch appearance"><span class="bb-theme-icon" aria-hidden="true">◐</span><span class="bb-tool-label" data-bb-theme-label>Dark mode</span></button>';
  top.prepend(tools);
+ setTheme(root.dataset.bbTheme==='midnight'?'midnight':'editorial');
  tools.addEventListener('click',e=>{const b=e.target.closest('[data-bb]');if(!b)return;const a=b.dataset.bb;if(a==='notifications')openPanel('notifications');if(a==='theme'){setTheme(root.dataset.bbTheme==='midnight'?'editorial':'midnight');}});
 }
 function boot(){
