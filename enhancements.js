@@ -40,6 +40,7 @@ function installTools(){
 function boot(){
  setTheme(root.dataset.bbTheme==='midnight'?'midnight':'editorial');
  installTools();
+ setTheme(root.dataset.bbTheme==='midnight'?'midnight':'editorial');
  const observer=new MutationObserver(()=>installTools());observer.observe(app,{childList:true,subtree:true});
  
 }
