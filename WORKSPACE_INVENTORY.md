@@ -32,6 +32,7 @@ Role preview, project switching, milestone planning, evidence submission and men
 - Added native drag-and-drop between editable states and an equivalent labelled select + Move action for keyboard/touch users.
 - Student cannot move a milestone into Mentor verified; that column is locked. Moving into Awaiting mentor review requires a non-empty evidence description. Existing mentor verification workflow remains authoritative.
 - Added local notification read/unread presentation and a Mark all read action. Header count now reflects unread local activity rather than total activity.
+- Added project filtering to the Mentor review queue/Review Studio and signal filters to the Organizer intervention queue.
 - Added Ctrl/Cmd+K to open the existing command/search overlay and Escape handling for the active overlay.
 - Added responsive Kanban styling, dark-mode states, disabled-control contrast and reduced-motion handling.
 - Expanded design-system and architecture audit documentation.
