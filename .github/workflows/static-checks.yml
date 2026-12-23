@@ -1,0 +1,31 @@
+name: Static application checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  syntax-and-wiring:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check enhancements.js
+      - name: Check static asset wiring
+        run: |
+          test -f index.html
+          test -f styles.css
+          test -f enhancements.css
+          test -f app.js
+          test -f enhancements.js
+          grep -q 'enhancements.css' index.html
+          grep -q 'enhancements.js' index.html
+      - name: Ensure header does not render a persistent search bar
+        run: |
+          ! grep -q 'Search projects, teams, milestones' app.js

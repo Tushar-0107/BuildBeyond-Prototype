@@ -29,12 +29,13 @@ function renderNotices(target){
  const rows=[...document.querySelectorAll('.simple-item,.activity-item,.timeline-item')].slice(0,12);
  target.innerHTML=rows.length?rows.map(el=>'<div class="bb-notice">'+esc(el.textContent.trim())+'</div>').join(''):'<div class="bb-empty">No recent activity is visible in this workspace yet.</div>';
 }
-function setTheme(theme){root.dataset.bbTheme=theme;localStorage.setItem(KEY,theme);const b=document.querySelector('[data-bb="theme"]');if(b){const label=b.querySelector('[data-bb-theme-label]');if(label)label.textContent=theme==='midnight'?'Light theme':'Dark theme';b.setAttribute('aria-label',theme==='midnight'?'Switch to light theme':'Switch to dark theme');b.title=theme==='midnight'?'Switch to light theme':'Switch to dark theme';}}
+function setTheme(theme){root.dataset.bbTheme=theme;localStorage.setItem(KEY,theme);const b=document.querySelector('[data-bb="theme"]');if(b){const label=b.querySelector('[data-bb-theme-label]');if(label)label.textContent=theme==='midnight'?'Light mode':'Dark mode';b.setAttribute('aria-label',theme==='midnight'?'Switch to light mode':'Switch to dark mode');b.title=theme==='midnight'?'Switch to light mode':'Switch to dark mode';}}
 function installTools(){
  const top=document.querySelector('.topbar .rolebox');if(!top||top.querySelector('.bb-tools'))return;
  const tools=document.createElement('div');tools.className='bb-tools';
- tools.innerHTML='<button class="bb-tool bb-theme-toggle" type="button" data-bb="theme" aria-label="Switch to dark theme" title="Switch appearance"><span class="bb-theme-icon" aria-hidden="true">◐</span><span class="bb-tool-label" data-bb-theme-label>Dark mode</span></button>';
+ tools.innerHTML='<button class="bb-tool bb-theme-toggle" type="button" data-bb="theme" aria-label="Switch to dark mode" title="Switch appearance"><span class="bb-theme-icon" aria-hidden="true">◐</span><span class="bb-tool-label" data-bb-theme-label>Dark mode</span></button>';
  top.prepend(tools);
+ setTheme(root.dataset.bbTheme==='midnight'?'midnight':'editorial');
  tools.addEventListener('click',e=>{const b=e.target.closest('[data-bb]');if(!b)return;const a=b.dataset.bb;if(a==='notifications')openPanel('notifications');if(a==='theme'){setTheme(root.dataset.bbTheme==='midnight'?'editorial':'midnight');}});
 }
 function boot(){
