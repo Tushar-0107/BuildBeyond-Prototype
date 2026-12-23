@@ -49,6 +49,8 @@ jobs:
           grep -q "target==='reported'&&!String(m.evidence||'').trim()" app.js
           grep -q "m.status==='verified'" app.js
           grep -q "mark-notifications-read" app.js
+          grep -q 'intervention-filter' app.js
+          grep -q 'mentorReviewFilter' app.js
           grep -q "data-kanban-drop" app.js
       - name: Check design audit documentation
         run: |
