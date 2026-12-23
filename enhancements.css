@@ -7,7 +7,7 @@ html,body,#app{min-height:100%}
 .bb-tool:hover{transform:translateY(-2px);border-color:#9aafca;box-shadow:0 7px 18px #1d355015}
 .bb-tool:active{transform:translateY(0) scale(.96)}
 .bb-tool:focus-visible,.bb-overlay button:focus-visible,.bb-overlay input:focus-visible{outline:3px solid #e8b75a;outline-offset:3px}
-.bb-tool kbd{font:700 10px inherit;opacity:.65;border:1px solid currentColor;border-radius:4px;padding:2px 4px}
+.bb-tool kbd{font-family:inherit;font-size:10px;font-weight:700;opacity:.65;border:1px solid currentColor;border-radius:4px;padding:2px 4px}
 .card,.kpi,.task,.suggestion,.mentor-card,.case,.small-card{transition:transform .26s var(--bb-motion),box-shadow .26s var(--bb-motion),border-color .26s}
 .card:hover,.kpi:hover{transform:translateY(-3px);box-shadow:0 15px 36px rgba(31,48,72,.09)}
 .btn{transition:transform .2s var(--bb-motion),box-shadow .2s,background .2s}
