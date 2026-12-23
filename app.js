@@ -590,6 +590,7 @@ async function click(action,el){const id=el.dataset.id||'',pid=el.dataset.projec
  if(action==='meeting-modal'){const d=state.dealRequests.find(x=>x.id===id);if(!d||d.access!=='granted'){toast('Team must grant access first.');return}openModal('pitch-meeting',{project:d.projectId,id:d.id});return}
  if(action==='offer-modal'){const d=state.dealRequests.find(x=>x.id===id);if(!d||d.access!=='granted'){toast('Pitch access required.');return}openModal('pitch-offer',{project:d.projectId,id:d.id});return}
  if(action==='accept-meeting'||action==='decline-meeting'){const d=state.dealRequests.find(x=>x.id===id);if(!d||d.projectId!==state.activeProject||d.meetingStatus!=='proposed')return;d.meetingStatus=action==='accept-meeting'?'accepted':'declined';d.status='meeting '+d.meetingStatus;log('Team '+d.meetingStatus+' in-app meeting proposal');toast('Meeting '+d.meetingStatus+' in demo. No calendar event was created.');return}
+ if(action==='workspace-onboarding'){state.workspaceOnboarding=state.workspaceOnboarding||[];state.workspaceOnboarding=state.workspaceOnboarding.includes(id)?state.workspaceOnboarding.filter(x=>x!==id):[...state.workspaceOnboarding,id];log('Workspace setup checklist updated');render();return}
  if(action==='role'){state.role=id;state.nav='overview';state.showModal=null;state.mobileNavOpen=false;render();return}
  if(action==='nav'){state.nav=id==='ai'?'lifeline':id;if(id==='ai')state.assistantOpen=true;state.mobileNavOpen=false;render();return}
  if(action==='switch-project'){return} // select is handled by change, not click
