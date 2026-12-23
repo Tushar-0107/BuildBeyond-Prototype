@@ -65,3 +65,25 @@ Official Astryx documentation lists a React 19+ peer requirement and StyleX inte
 - [Astryx Getting Started](https://astryx.atmeta.com/docs/getting-started)
 - [Astryx CLI](https://astryx.atmeta.com/docs/cli)
 - [Astryx theming](https://astryx.atmeta.com/docs/theme)
+
+
+## Complete product redesign pass — December 2026
+
+### Product review decisions
+- Re-centered the student overview around the Project Lifeline journey and one primary next action.
+- Removed the previous first-screen combination of progress hero, three KPI cards, two charts, rescue snapshot, command-centre summary, task list, health panel and phase links. The underlying routes and detailed views remain available.
+- Replaced the dense overview with a lifecycle track, explicit next action, evidence-status summary, a small set of continuation links and the three most relevant open milestones.
+- Kept detailed evidence and progress views available in their dedicated workspaces instead of duplicating them on the landing screen.
+
+### Current implementation scope
+- Student overview: decision-first redesign implemented in `app.js`.
+- Project Lifeline: stage track is surfaced as the primary project identity, using existing project stage data and existing lifecycle route.
+- Evidence integrity: overview explicitly distinguishes mentor-verified, awaiting-review and planned milestones. The student action still routes through the existing evidence submission workflow.
+- Responsive presentation: added focused layout, typography, stage-track, mobile and reduced-motion rules in `workspace-polish.css`.
+- Existing local-first architecture, state key, routes and verification rules are preserved.
+
+### Remaining validation
+- This is an implementation pass, not a claim that every requested signature workflow has been rebuilt.
+- Mentor, organizer and business workspaces retain their existing workflows and need further detailed visual/interaction refinement.
+- Full browser-level visual QA, screen-reader testing and real device regression remain necessary.
+- Production authentication, shared storage, persistent secure uploads and external integrations remain outside the static prototype.
