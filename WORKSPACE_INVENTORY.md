@@ -67,3 +67,15 @@ Role preview, project switching, milestone planning, evidence submission and men
 - Source wiring and JavaScript syntax are covered by GitHub Actions.
 - The milestone board and notification controls have static wiring assertions.
 - Browser visual QA, automated interaction regression, screen-reader testing and physical mobile/tablet testing remain required before production use.
+
+
+## Multi-workspace product redesign pass — December 2026
+- Student overview now presents the actual project stage and a concise Project Lifeline journey, one next action, evidence-state summary and relevant open milestones.
+- Mentor home is review-first. The review dialog exposes project context, evidence, milestone acceptance criteria, attachments and previous review history.
+- Mentor review supports a recorded Request changes decision. Evidence stays unverified and the student receives the feedback in the milestone view; a later resubmission clears the previous request state.
+- Mentor recommendations show matched expertise reasons rather than an opaque numeric fit score.
+- Organizer home shows human follow-up prompts, overdue milestones, pending evidence, unassigned mentor signals and pitch-readiness count. Paused status remains team-declared.
+- Business home follows the project-to-partnership sequence and foregrounds public discovery, saved shortlist, requirements and conversations.
+- Sidebar navigation was simplified per role while retaining secondary route handlers for contextual navigation.
+- All new interactions continue to use the existing delegated action system and browser-local demo state.
+- Production authentication, shared multi-user storage, secure persistent uploads, real notifications and external calendar/message integrations remain unimplemented.
