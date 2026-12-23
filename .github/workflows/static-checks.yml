@@ -29,3 +29,13 @@ jobs:
       - name: Ensure header does not render a persistent search bar
         run: |
           ! grep -q 'Search projects, teams, milestones' app.js
+
+      - name: Check four workspace routes and persisted feature records
+        run: |
+          grep -q 'studentControlCentre' app.js
+          grep -q 'mentorReviewStudio' app.js
+          grep -q 'organizerCommandCentre' app.js
+          grep -q 'businessPartnershipStudio' app.js
+          grep -q 'evidenceVersions' app.js
+          grep -q 'reviewHistory' app.js
+          grep -q 'data-compare-project' app.js
