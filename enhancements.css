@@ -329,3 +329,16 @@ html,body,#app{min-height:100%}
 :root[data-bb-theme="editorial"] .wb-hero{background:#203a57}
 @media(max-width:950px){.wb-grid{grid-template-columns:1fr}.wb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.wb-hero{align-items:flex-start;flex-direction:column;padding:21px}.wb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-row{align-items:flex-start;flex-direction:column}.wb-row-actions{width:100%;justify-content:flex-start}}
+
+/* Four-workspace studio surfaces — Editorial Blue × Midnight Workshop */
+.wb-thread{padding:13px 0;border-bottom:1px solid #e7ebf0}.wb-thread:last-child{border:0}.wb-thread>b{display:block;font-size:12px;color:#293b50;margin-bottom:8px}.wb-thread p{font-size:11px;line-height:1.5;color:#536579;padding:8px 10px;background:#f1f4f8;border-radius:8px;margin:6px 0}.wb-thread p strong{color:#294a78}.wb-thread p small{display:block;color:#758397;margin-top:3px}.wb-thread textarea{width:100%;min-height:58px;margin:8px 0;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:12px;resize:vertical}
+.wb-row-actions select{min-width:125px;max-width:180px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#26384d;font-size:11px}
+.wb-compare-picks{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.wb-compare-picks label{display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #dfe5ec;border-radius:8px;font-size:11px;color:#31445a;cursor:pointer}.wb-compare-picks input{accent-color:#365c91}
+.wb-grid .field{margin:12px 0}.wb-grid .field input,.wb-grid textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#222b39;font:inherit;font-size:12px}.wb-grid textarea{resize:vertical;min-height:72px}
+:root[data-bb-theme="midnight"] .wb-thread{border-color:#34465d}
+:root[data-bb-theme="midnight"] .wb-thread>b{color:#f3f6fb}
+:root[data-bb-theme="midnight"] .wb-thread p{background:#26384d;color:#dce6f2}
+:root[data-bb-theme="midnight"] .wb-thread p strong{color:#a9c7eb}
+:root[data-bb-theme="midnight"] .wb-thread textarea,:root[data-bb-theme="midnight"] .wb-row-actions select,:root[data-bb-theme="midnight"] .wb-grid .field input,:root[data-bb-theme="midnight"] .wb-grid textarea{background:#142131;color:#f3f6fb;border-color:#40536a}
+:root[data-bb-theme="midnight"] .wb-compare-picks label{background:#1b2736;border-color:#40536a;color:#edf2f8}
+@media(max-width:680px){.wb-row-actions{flex-wrap:wrap}.wb-row-actions select{max-width:none;flex:1}.wb-compare-picks label{flex:1 1 100%}}
