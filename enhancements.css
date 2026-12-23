@@ -100,3 +100,71 @@ html,body,#app{min-height:100%}
 :root[data-bb-theme="midnight"] .bb-empty{color:#aebacc}
 :root[data-bb-theme="midnight"] .bb-tool{min-width:42px}
 .bb-tools{flex-shrink:0}
+
+/* Theme contrast pass: explicit foreground/background pairings for all app surfaces */
+:root:not([data-bb-theme="midnight"]) .topbar,
+:root:not([data-bb-theme="midnight"]) .card,
+:root:not([data-bb-theme="midnight"]) .kpi,
+:root:not([data-bb-theme="midnight"]) .task,
+:root:not([data-bb-theme="midnight"]) .suggestion,
+:root:not([data-bb-theme="midnight"]) .mentor-card,
+:root:not([data-bb-theme="midnight"]) .case,
+:root:not([data-bb-theme="midnight"]) .small-card,
+:root:not([data-bb-theme="midnight"]) .modal{background:#fff;color:#222b39}
+:root:not([data-bb-theme="midnight"]) .content h1,
+:root:not([data-bb-theme="midnight"]) .content h2,
+:root:not([data-bb-theme="midnight"]) .content h3,
+:root:not([data-bb-theme="midnight"]) .content h4,
+:root:not([data-bb-theme="midnight"]) .content strong{color:#222b39}
+:root:not([data-bb-theme="midnight"]) .content p,
+:root:not([data-bb-theme="midnight"]) .content small,
+:root:not([data-bb-theme="midnight"]) .content label,
+:root:not([data-bb-theme="midnight"]) .content .muted,
+:root:not([data-bb-theme="midnight"]) .content .sub{color:#536174}
+:root[data-bb-theme="midnight"] body,
+:root[data-bb-theme="midnight"] #app,
+:root[data-bb-theme="midnight"] .main,
+:root[data-bb-theme="midnight"] .content{background:#101722!important;color:#edf2f8!important}
+:root[data-bb-theme="midnight"] .topbar,
+:root[data-bb-theme="midnight"] .card,
+:root[data-bb-theme="midnight"] .kpi,
+:root[data-bb-theme="midnight"] .task,
+:root[data-bb-theme="midnight"] .suggestion,
+:root[data-bb-theme="midnight"] .mentor-card,
+:root[data-bb-theme="midnight"] .case,
+:root[data-bb-theme="midnight"] .small-card,
+:root[data-bb-theme="midnight"] .modal,
+:root[data-bb-theme="midnight"] .soft-panel{background:#1b2736!important;color:#edf2f8!important;border-color:#34465d!important}
+:root[data-bb-theme="midnight"] .content h1,
+:root[data-bb-theme="midnight"] .content h2,
+:root[data-bb-theme="midnight"] .content h3,
+:root[data-bb-theme="midnight"] .content h4,
+:root[data-bb-theme="midnight"] .content strong,
+:root[data-bb-theme="midnight"] .content b,
+:root[data-bb-theme="midnight"] .content .title{color:#f3f6fb!important}
+:root[data-bb-theme="midnight"] .content p,
+:root[data-bb-theme="midnight"] .content small,
+:root[data-bb-theme="midnight"] .content label,
+:root[data-bb-theme="midnight"] .content .muted,
+:root[data-bb-theme="midnight"] .content .sub,
+:root[data-bb-theme="midnight"] .content .tiny,
+:root[data-bb-theme="midnight"] .content .sm,
+:root[data-bb-theme="midnight"] .content .eyebrow{color:#b8c5d5!important}
+:root[data-bb-theme="midnight"] .content input,
+:root[data-bb-theme="midnight"] .content select,
+:root[data-bb-theme="midnight"] .content textarea,
+:root[data-bb-theme="midnight"] .project-select{background:#142131!important;color:#f3f6fb!important;border-color:#40536a!important}
+:root[data-bb-theme="midnight"] .content input::placeholder,
+:root[data-bb-theme="midnight"] .content textarea::placeholder{color:#9aabc0!important}
+:root[data-bb-theme="midnight"] .content .btn-secondary,
+:root[data-bb-theme="midnight"] .content .mini-btn,
+:root[data-bb-theme="midnight"] .content .tabs-mini button{background:#26384d!important;color:#edf2f8!important;border-color:#40536a!important}
+:root[data-bb-theme="midnight"] .content .info-box,
+:root[data-bb-theme="midnight"] .content .callout,
+:root[data-bb-theme="midnight"] .content .notice{background:#26384d!important;color:#e4edf7!important;border-color:#40536a!important}
+:root[data-bb-theme="midnight"] .content .table th{color:#b8c5d5!important}
+:root[data-bb-theme="midnight"] .content .table td{color:#e5edf6!important;border-color:#34465d!important}
+.bb-theme-toggle{min-width:116px!important;justify-content:center}
+.bb-theme-toggle .bb-theme-icon{font-size:16px}
+.bb-theme-toggle .bb-tool-label{display:inline!important}
+.bb-tools{margin-left:0!important}
