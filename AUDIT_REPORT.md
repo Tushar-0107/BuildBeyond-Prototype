@@ -1,0 +1,67 @@
+# BuildBeyond — architecture and interaction audit
+
+**Audit basis:** repository source on `main` immediately before this branch. This is a source audit; it is not a claim of browser-level visual or end-to-end testing.
+
+## Executive summary
+BuildBeyond is a static single-page application. It already has substantial role-specific workflows and local product state. The safest route is an additive native HTML/CSS/JavaScript upgrade, not a React rewrite. Astryx's official system is React 19+ and StyleX-based, so its React components cannot be imported directly into this runtime.
+
+## Application map
+| Area | Implementation | Responsibility |
+|---|---|---|
+| Shell | `index.html` | Static entry, stylesheet/script order, app mount |
+| Core product | `app.js` | State, seeded data, role route map, page rendering, business rules, delegated actions, modals, local persistence |
+| Base styles | `styles.css` | Legacy layout, components and base theme |
+| Progressive interactions | `enhancements.js` | Theme preference, theme toggle and supplemental overlays |
+| Supplemental styles | `enhancements.css` | Theme controls, panels, transitions and legacy dark overrides |
+| Product refinement | `workspace-polish.css` | Editorial/Midnight tokens, surfaces, responsive polish and contrast overrides |
+| Deployment | `vercel.json` | Static root deployment |
+
+## Route inventory
+- **Student:** Project Control Centre, Privacy & access, Workspace Centre, Project lifecycle, Overview, Business opportunities, Roadmap, Lifeline + Assistant, Evidence & progress, Pitch Room, Mentors, Project details/passport.
+- **Mentor:** Review Studio, Workspace Centre, Mentor desk, Student requests, Evidence & pitch review, Evidence review queue, My services.
+- **Organizer:** Cohort Command Centre, Workspace Centre, Cohort overview, Intervention queue, Impact & validation, Final eligibility, Project statuses, Pitch & sale desk, Mentor access, Revenue & reports.
+- **Business:** Partnership Studio, Workspace Centre, Discover projects, Saved projects, Smart matching, Post requirements, Interests & meetings.
+
+## State and business rules
+- Product state is persisted under `buildbeyond_product_v18`; theme preference uses `buildbeyond-theme-v2`.
+- State is browser-local. Role switching is a preview and must never be described as authentication.
+- Milestones have `todo`, `reported` and `verified` states. A student submission is self-reported; mentor review remains the authority for `verified`.
+- Public business discovery depends on team opt-in. Pitch Room publication/access also has consent and eligibility gates.
+- Organizer risk/support indicators are heuristics. They are not validated risk models.
+- Evidence file preview is browser-session-only; text/version metadata is local.
+- Existing AI roadmap generation can fall back to deterministic rules; static mode must not imply a remote model call.
+
+## Interaction audit
+- Most controls are routed through a delegated `data-action` click handler; `change` and `input` listeners handle form state and filters.
+- Search is an overlay, not a persistent search field. It can be invoked with Ctrl/Cmd+K in this branch.
+- Notification drawer shows local activity. This branch adds local read/unread state and a Mark all read action.
+- The Student Project Control Centre already had task ownership, discussions, deadline summary and evidence description history. This branch adds a three-column milestone board with drag-and-drop and a keyboard/touch select alternative.
+- Student movement is constrained: reported status requires an evidence description; verified milestones cannot be moved by students.
+- The source audit found that action handling is distributed between the primary delegated click handler and secondary overlay handlers. This is not inherently broken, but changes should check both pathways before adding duplicate listeners.
+
+## Visual and accessibility findings
+- The application has three accumulated CSS layers; `workspace-polish.css` is loaded last to normalize legacy surfaces.
+- Dark mode already had broad overrides, but the large number of legacy selectors and inline styles makes regressions possible. New components should consume shared tokens and receive explicit dark states.
+- Some data surfaces need repeated contrast checks: status pills, muted metadata, chart legends, form placeholders, disabled controls, tables and overlays.
+- Focus-visible styling exists; newly added board controls have labels and a non-drag alternative.
+- Responsive breakpoints exist across the existing styles. This branch collapses the new board to a single column on smaller screens.
+- Reduced-motion support exists and is extended to the new board.
+
+## Known gaps (not silently represented as complete)
+- Team invitation and server-side member permissions.
+- True collaborative task ownership and comments.
+- Persistent secure evidence uploads and rich document editing.
+- Calendar-backed mentor scheduling and session invitations.
+- Organizer cohort creation, mentor allocation and configurable programme operations.
+- Business due-diligence rooms, access audit trails and document permissions.
+- Server-side authentication, database, notifications, OAuth and payments.
+- Automated browser, screen-reader, tablet and mobile regression.
+
+## Astryx compatibility decision
+Official Astryx documentation lists a React 19+ peer requirement and StyleX integration. No React package manifest or build pipeline exists in this repository. This branch uses native patterns and existing CSS tokens. An eventual migration should be a separately approved project: add React 19 and a bundler in an isolated route or app, install core/StyleX/theme/CLI, inspect exact component APIs through the CLI, and migrate one workspace at a time while keeping the static prototype intact until parity is verified.
+
+## Sources
+- [Astryx component catalogue](https://astryx.atmeta.com/components)
+- [Astryx Getting Started](https://astryx.atmeta.com/docs/getting-started)
+- [Astryx CLI](https://astryx.atmeta.com/docs/cli)
+- [Astryx theming](https://astryx.atmeta.com/docs/theme)

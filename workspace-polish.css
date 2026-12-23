@@ -333,3 +333,66 @@ textarea:focus-visible, [tabindex]:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* Premium interaction pass — BuildBeyond milestone board and shared controls */
+.bb-kanban-section { margin: 0 0 18px; }
+.bb-kanban { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; align-items:start; }
+.bb-kanban-column { min-width:0; min-height:180px; padding:12px; border:1px solid var(--ui-border); border-radius:12px; background:color-mix(in srgb,var(--ui-surface) 82%,var(--ui-canvas)); transition:border-color .18s ease,background .18s ease; }
+.bb-kanban-column:has(.bb-kanban-card.is-dragging) { border-color:var(--ui-accent); }
+.bb-kanban-column[data-kanban-drop="todo"]:hover,
+.bb-kanban-column[data-kanban-drop="reported"]:hover { border-color:color-mix(in srgb,var(--ui-accent) 55%,var(--ui-border)); }
+.bb-kanban-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:2px 2px 11px; color:var(--ui-ink); font-size:12px; }
+.bb-kanban-head span { display:grid; place-items:center; min-width:23px; height:23px; padding:0 6px; border-radius:6px; background:var(--ui-accent-soft); color:var(--ui-accent); font-size:11px; font-weight:800; font-variant-numeric:tabular-nums; }
+.bb-kanban-card { display:grid; gap:8px; padding:12px; margin:0 0 9px; border:1px solid var(--ui-border); border-radius:9px; background:var(--ui-surface); color:var(--ui-ink); box-shadow:0 2px 8px rgba(20,35,52,.035); }
+.bb-kanban-card[draggable="true"] { cursor:grab; }
+.bb-kanban-card.is-dragging { opacity:.45; border-style:dashed; }
+.bb-kanban-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.bb-kanban-card-top>b { min-width:0; font-size:12px; line-height:1.45; color:var(--ui-ink); }
+.bb-kanban-card>p,.bb-kanban-card>small { margin:0; color:var(--ui-muted); font-size:11px; line-height:1.5; }
+.bb-kanban-hint { color:var(--ui-subtle)!important; }
+.bb-kanban-controls { display:flex; align-items:center; gap:7px; padding-top:5px; border-top:1px solid var(--ui-border); }
+.bb-kanban-controls select { flex:1; min-width:0; height:32px; padding:0 7px; border:1px solid var(--ui-border); border-radius:7px; background:var(--ui-surface); color:var(--ui-ink); font-size:11px; }
+.bb-verified-lock { padding-top:5px; border-top:1px solid var(--ui-border); color:var(--ui-muted)!important; }
+.bb-kanban-empty { padding:18px 8px; text-align:center; border:1px dashed var(--ui-border); border-radius:8px; color:var(--ui-subtle); font-size:11px; }
+.sr-only { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+.notification-row.is-read { opacity:.68; }
+.notification-row.is-unread { border-left:3px solid var(--ui-accent); padding-left:10px; }
+.notification-row.is-unread>i { background:var(--ui-accent); }
+:root[data-bb-theme="midnight"] .bb-kanban-column { background:#172333; border-color:#3b4e64; }
+:root[data-bb-theme="midnight"] .bb-kanban-card { background:#1b2a3b; border-color:#40546b; color:#f1f5fa; }
+:root[data-bb-theme="midnight"] .bb-kanban-card-top>b { color:#f1f5fa; }
+:root[data-bb-theme="midnight"] .bb-kanban-card>p,
+:root[data-bb-theme="midnight"] .bb-kanban-card>small,
+:root[data-bb-theme="midnight"] .bb-verified-lock { color:#c0ccda!important; }
+:root[data-bb-theme="midnight"] .bb-kanban-controls select { background:#142131; color:#f1f5fa; border-color:#465b73; }
+:root[data-bb-theme="midnight"] .bb-kanban-empty { border-color:#465b73; color:#b8c5d5; }
+:root[data-bb-theme="midnight"] .bb-kanban-head { color:#f1f5fa; }
+:root[data-bb-theme="midnight"] .notification-row.is-read { opacity:.72; }
+:root[data-bb-theme="midnight"] .notification-row.is-unread { border-left-color:#8db5e6; }
+:root[data-bb-theme="midnight"] .notification-row.is-unread>i { background:#8db5e6; }
+:root[data-bb-theme="midnight"] .feature-notification-panel :is(h2,b,small,p) { color:#edf3fa; }
+:root[data-bb-theme="midnight"] :is(button:disabled,input:disabled,select:disabled,textarea:disabled) { opacity:.48; cursor:not-allowed; }
+:root:not([data-bb-theme="midnight"]) :is(button:disabled,input:disabled,select:disabled,textarea:disabled) { opacity:.52; cursor:not-allowed; }
+:root[data-bb-theme="midnight"] .content :is(.table-wrap,.table) { background:#1b2736; }
+:root[data-bb-theme="midnight"] .content .table tr:hover { background:#24364a; }
+:root[data-bb-theme="midnight"] .content .pill-outline { color:#dce6f2; border-color:#526981; background:#223247; }
+:root[data-bb-theme="midnight"] .content .pill-orange { color:#f4d9a5; background:#4a3923; }
+:root[data-bb-theme="midnight"] .content .pill-green { color:#b6e3cd; background:#1e4438; }
+:root[data-bb-theme="midnight"] .content .pill-red { color:#f3c1c7; background:#4c2d36; }
+:root[data-bb-theme="midnight"] .content .pill-gray { color:#d5dfeb; background:#2b3b50; }
+:root[data-bb-theme="midnight"] .content :is(.chart-legend,.legend,.metric-line span,.task-meta,.task-evidence) { color:#c0ccda!important; }
+@media(max-width:900px){.bb-kanban{grid-template-columns:1fr;}.bb-kanban-column{min-height:0}.bb-kanban-card{grid-template-columns:minmax(0,1fr);}}
+@media(prefers-reduced-motion:reduce){.bb-kanban-column,.bb-kanban-card{transition:none!important}}
+
+
+.skip-link { position:fixed; z-index:3000; top:10px; left:10px; padding:10px 14px; transform:translateY(-160%); border-radius:8px; background:#203a57; color:#fff; font-weight:700; box-shadow:0 4px 18px rgba(0,0,0,.18); }
+.skip-link:focus { transform:translateY(0); }
+
+
+.bb-inline-filter { display:inline-flex; align-items:center; gap:8px; color:var(--ui-muted); font-size:11px; font-weight:700; white-space:nowrap; }
+.bb-inline-filter select { max-width:min(220px,42vw); min-height:34px; padding:0 9px; border:1px solid var(--ui-border); border-radius:8px; background:var(--ui-surface); color:var(--ui-ink); font:inherit; }
+.bb-filter-row { display:flex; flex-wrap:wrap; gap:7px; padding:12px 0 4px; }
+:root[data-bb-theme="midnight"] .bb-inline-filter { color:#c0ccda; }
+:root[data-bb-theme="midnight"] .bb-inline-filter select { background:#142131; color:#f1f5fa; border-color:#465b73; }
+@media(max-width:560px){.bb-inline-filter{width:100%;justify-content:space-between}.bb-inline-filter select{max-width:65%}}
