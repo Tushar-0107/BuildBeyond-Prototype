@@ -396,3 +396,47 @@ textarea:focus-visible, [tabindex]:focus-visible {
 :root[data-bb-theme="midnight"] .bb-inline-filter { color:#c0ccda; }
 :root[data-bb-theme="midnight"] .bb-inline-filter select { background:#142131; color:#f1f5fa; border-color:#465b73; }
 @media(max-width:560px){.bb-inline-filter{width:100%;justify-content:space-between}.bb-inline-filter select{max-width:65%}}
+
+/* Complete product redesign — student decision-first overview */
+.lifeline-home{padding:clamp(20px,3vw,32px);margin-bottom:18px;border:1px solid var(--ui-border);background:var(--ui-surface)}
+.lifeline-home-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.lifeline-home-head h2{font:700 clamp(24px,3vw,34px)/1.15 Manrope,system-ui,sans-serif;letter-spacing:-.8px;margin:8px 0}
+.lifeline-home-head p{margin:0;color:var(--ui-muted);max-width:620px}
+.lifeline-home-status{display:grid;gap:7px;justify-items:end;max-width:260px;text-align:right}
+.lifeline-home-status small{font-size:11px;color:var(--ui-muted);line-height:1.45}
+.lifeline-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:30px 0 20px}
+.lifeline-stage{position:relative;display:flex;align-items:center;gap:9px;color:var(--ui-muted);font-size:12px}
+.lifeline-stage:not(:last-child):after{content:"";height:1px;background:var(--ui-border);position:absolute;left:38px;right:-7px;top:15px;z-index:0}
+.lifeline-node{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--ui-border);background:var(--ui-surface-raised);font-size:11px;font-weight:700;z-index:1;flex:none}
+.lifeline-stage.is-complete .lifeline-node{background:#365c91;color:white;border-color:#365c91}
+.lifeline-stage.is-current{color:var(--ui-ink);font-weight:700}
+.lifeline-stage.is-current .lifeline-node{background:var(--ui-accent-soft);color:var(--ui-accent);border:2px solid var(--ui-accent)}
+.lifeline-home-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--ui-border);padding-top:15px;font-size:12px;color:var(--ui-muted)}
+.next-action-panel{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:23px 26px;margin-bottom:18px;background:#1b2a3b;color:#fff;border-radius:12px}
+.next-action-panel h2{font:700 clamp(20px,2.5vw,27px)/1.2 Manrope,system-ui,sans-serif;margin:7px 0}
+.next-action-panel p{margin:0 0 8px;color:#d1dbe6;max-width:650px;font-size:13px;line-height:1.5}
+.next-action-panel small{color:#b9c8d8;font-size:11px}
+.next-action-buttons{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+.next-action-panel .btn-secondary{background:transparent;color:#fff;border-color:#60758b}
+.student-overview-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:18px;margin-bottom:18px}
+.student-status-card,.student-shortcuts,.student-open-work{padding:20px}
+.evidence-status-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 18px}
+.evidence-status-row>div{display:grid;gap:5px;padding:15px;background:var(--ui-canvas);border:1px solid var(--ui-border);border-radius:9px}
+.evidence-status-row b{font:700 25px Manrope,system-ui,sans-serif;color:var(--ui-ink)}
+.evidence-status-row span{font-size:11px;color:var(--ui-muted)}
+.evidence-status-note{font-size:11px;color:var(--ui-muted);border-top:1px solid var(--ui-border);padding-top:13px}
+.student-shortcuts>button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px;padding:13px 2px;background:transparent;border:0;border-top:1px solid var(--ui-border);color:var(--ui-ink)}
+.student-shortcuts>button span{display:grid;gap:4px}
+.student-shortcuts>button b{font-size:12px}
+.student-shortcuts>button small{font-size:11px;color:var(--ui-muted)}
+.student-shortcuts>button strong{color:var(--ui-accent);font-size:17px}
+.student-shortcuts>button:hover b,.student-shortcuts>button:hover strong{color:var(--ui-accent)}
+.student-milestone-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--ui-border)}
+.student-milestone-row>div:first-child{display:grid;gap:5px}
+.student-milestone-row b{font-size:13px}
+.student-milestone-row small{font-size:11px;color:var(--ui-muted)}
+.student-milestone-actions{display:flex;align-items:center;gap:10px}
+.student-overview-footnote{font-size:10px;color:var(--ui-subtle);padding:12px 2px}
+@media(max-width:850px){.student-overview-grid{grid-template-columns:1fr}.next-action-panel{align-items:flex-start;flex-direction:column}.next-action-buttons{width:100%}}
+@media(max-width:560px){.lifeline-home-head{flex-direction:column}.lifeline-home-status{justify-items:start;text-align:left}.lifeline-track{gap:4px}.lifeline-stage{flex-direction:column;align-items:flex-start;gap:5px;font-size:10px}.lifeline-stage:not(:last-child):after{left:30px;right:-4px;top:15px}.lifeline-home-foot{align-items:flex-start;flex-direction:column}.evidence-status-row{gap:6px}.evidence-status-row>div{padding:10px}.evidence-status-row b{font-size:21px}.student-milestone-row{align-items:flex-start;flex-direction:column}.student-milestone-actions{flex-wrap:wrap}.next-action-buttons .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.student-shortcuts>button{transition:none}}
