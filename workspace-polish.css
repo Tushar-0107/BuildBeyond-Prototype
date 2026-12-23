@@ -522,3 +522,21 @@ textarea:focus-visible, [tabindex]:focus-visible {
 .evidence-insights>.card{padding:18px}
 @media(max-width:760px){.evidence-overview{align-items:flex-start;flex-direction:column}.evidence-counts{width:100%}.evidence-next-step{align-items:flex-start;flex-direction:column}}
 @media(max-width:460px){.evidence-counts{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.evidence-counts>div{padding:9px 5px}.evidence-counts b{font-size:19px}.evidence-counts span{font-size:9px}}
+
+.match-reasons{margin:12px 0 15px;padding:12px 14px;background:var(--ui-canvas);border:1px solid var(--ui-border);border-radius:8px}
+.match-reasons>b{font-size:11px}
+.match-reasons ul{display:grid;gap:6px;padding-left:17px;margin:9px 0}
+.match-reasons li{font-size:11px;line-height:1.45;color:var(--ui-ink)}
+.match-reasons small{font-size:10px;color:var(--ui-muted)}
+.student-overview-grid{align-items:stretch}
+.student-overview-grid>.card{min-width:0}
+.student-open-work{padding:19px}
+.student-open-work .student-milestone-row{gap:14px}
+.lifeline-home{border-radius:11px}
+.lifeline-home .lifeline-stage{min-width:0}
+.mentor-queue-card .card-head,.organizer-attention-card .card-head,.business-pipeline-card .card-head{align-items:flex-start}
+.mentor-queue-card .card-head p,.organizer-attention-card .card-head p,.business-pipeline-card .card-head p{margin:5px 0 0}
+.review-queue-row{padding:16px 0}
+.review-queue-row .btn{margin-top:10px}
+.nav-btn{transition:background .16s ease,color .16s ease,border-color .16s ease}
+.nav-btn:focus-visible,.business-journey-step:focus-visible,.mentor-priority:focus-visible,.organizer-priority:focus-visible,.business-priority:focus-visible{outline:3px solid var(--bb-amber);outline-offset:2px}
