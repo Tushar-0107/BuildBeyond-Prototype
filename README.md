@@ -10,6 +10,14 @@ This repository is a static HTML/CSS/JavaScript prototype. Open `index.html` in 
 - **Organizer:** cohort overview, interventions, impact, eligibility, project statuses, pitch/sale desk, mentor access, reports and Cohort Command Centre.
 - **Business:** project discovery, saved projects, matching, requirements, interests/meetings and Partnership Discovery Studio.
 
+## Current product experience
+
+- Student home is centered on Project Lifeline, a primary next action and mentor-verified evidence status.
+- Mentor home prioritizes evidence decisions and student requests, with explicit Verify / Request changes review outcomes.
+- Organizer home surfaces human follow-up prompts, mentor allocation gaps, overdue work and pitch-readiness status.
+- Business home follows Discover → Evaluate → Connect → Pilot → Partnership.
+- Sidebar navigation is simplified by role; secondary routes remain available through contextual links.
+
 ## Product and design documentation
 - [Design system](DESIGN_SYSTEM.md)
 - [Workspace inventory and production roadmap](WORKSPACE_INVENTORY.md)
