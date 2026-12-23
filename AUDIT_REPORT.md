@@ -87,3 +87,46 @@ Official Astryx documentation lists a React 19+ peer requirement and StyleX inte
 - Mentor, organizer and business workspaces retain their existing workflows and need further detailed visual/interaction refinement.
 - Full browser-level visual QA, screen-reader testing and real device regression remain necessary.
 - Production authentication, shared storage, persistent secure uploads and external integrations remain outside the static prototype.
+
+
+## Complete multi-workspace redesign implementation — December 2026
+
+### Student experience
+- Replaced the crowded overview with Project Lifeline, the actual project stage, one next action, evidence-state counts, concise continuation links and a short open-milestone list.
+- Retained detailed evidence calculations in dedicated evidence views rather than repeating charts on the landing screen.
+- Surfaced mentor change requests and their feedback inline with the relevant milestone.
+
+### Mentor experience
+- Replaced the general mentor landing dashboard with a review-first desk.
+- Prioritized the next evidence decision, pending submissions, student requests and review history.
+- Expanded the evidence review dialog with project context, milestone acceptance criteria, submitted evidence, available attachment access and previous decisions.
+- Added a distinct Request changes decision. A change request keeps evidence unverified, records mentor feedback and allows the student to resubmit. Verification remains a separate explicit mentor action.
+- Removed opaque numeric mentor-fit badges from recommendations and displayed matching expertise/reasons instead.
+
+### Organizer experience
+- Rebuilt the Cohort Command Centre around human follow-up prompts.
+- Added visible mentor allocation gaps, overdue milestone counts, evidence awaiting review and pitch-readiness totals.
+- Kept paused projects visible as team-declared pauses and made clear that heuristic signals are not risk predictions.
+- Kept cohort announcements and programme operations accessible.
+
+### Business experience
+- Rebuilt the business landing page around Discover → Evaluate → Connect → Pilot → Partnership.
+- Prioritized public projects, saved shortlist, open requirements and partnership conversations.
+- Made project evaluation and evidence signals more prominent while retaining consent-controlled access.
+- Kept all pipeline records labelled as local demo records.
+
+### Navigation and design
+- Reduced the visible sidebar items in each role to the most important destinations; secondary routes remain reachable through contextual links and the existing route map.
+- Added responsive styles for the redesigned mentor, organizer and business workspaces, review details and transparent mentor recommendations.
+- Continued using the existing design tokens and vanilla HTML/CSS/JavaScript architecture.
+
+### Integrity and limitations
+- Existing browser localStorage key, routes and product state model remain in place.
+- Role switching remains a preview, not authentication.
+- Session proposals, announcements, review records and partnership conversations remain local demo state.
+- File attachments are browser-session previews, not persistent secure uploads.
+- No production deployment or merge to main was performed.
+
+### Validation still required
+- Automated GitHub Actions checks should be inspected for the latest branch commit.
+- Browser-level QA across all four roles, mobile/tablet layouts, keyboard-only flows and screen readers remains necessary before production release.
