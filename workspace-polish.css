@@ -388,3 +388,11 @@ textarea:focus-visible, [tabindex]:focus-visible {
 
 .skip-link { position:fixed; z-index:3000; top:10px; left:10px; padding:10px 14px; transform:translateY(-160%); border-radius:8px; background:#203a57; color:#fff; font-weight:700; box-shadow:0 4px 18px rgba(0,0,0,.18); }
 .skip-link:focus { transform:translateY(0); }
+
+
+.bb-inline-filter { display:inline-flex; align-items:center; gap:8px; color:var(--ui-muted); font-size:11px; font-weight:700; white-space:nowrap; }
+.bb-inline-filter select { max-width:min(220px,42vw); min-height:34px; padding:0 9px; border:1px solid var(--ui-border); border-radius:8px; background:var(--ui-surface); color:var(--ui-ink); font:inherit; }
+.bb-filter-row { display:flex; flex-wrap:wrap; gap:7px; padding:12px 0 4px; }
+:root[data-bb-theme="midnight"] .bb-inline-filter { color:#c0ccda; }
+:root[data-bb-theme="midnight"] .bb-inline-filter select { background:#142131; color:#f1f5fa; border-color:#465b73; }
+@media(max-width:560px){.bb-inline-filter{width:100%;justify-content:space-between}.bb-inline-filter select{max-width:65%}}
