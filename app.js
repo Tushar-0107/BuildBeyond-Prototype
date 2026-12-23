@@ -182,7 +182,6 @@ function workspaceCentre(){
 function wbFeed(rows,empty){return rows.length?'<div class="wb-feed">'+rows.slice(0,5).map(x=>'<div class="wb-feed-row"><span></span><div><b>'+h(x.message||'Workspace update')+'</b><small>'+h(x.when||'Recent activity')+'</small></div></div>').join('')+'</div>':'<div class="wb-empty">'+empty+'</div>'}
 function mentorWorkspace(){
  const queue=state.projects.flatMap(p=>p.milestones.filter(m=>m.status==='reported').map(m=>({p,m}))),requests=state.requests.filter(x=>x.status==='pending');
- const assigned=state.projects.filter(p=>p.mentor&&String(p.mentor).toLowerCase().includes('mentor'));
  const first=queue[0];
  return `${top('Mentor desk','Start with the evidence and blockers that need your judgement.',badge('MENTOR DEMO','outline'),'MENTOR WORKSPACE')}
  <section class="mentor-command-intro"><div><span class="eyebrow">GUIDANCE THAT MOVES PROJECTS FORWARD</span><h2>${first?'One review can unblock a team.':'Your review queue is clear.'}</h2><p>${first?'The oldest visible submission is ready for your attention. Review its evidence against the milestone objective.':'Check requests and project updates to find where your expertise can help next.'}</p></div>${first?`<button class="btn btn-primary" data-action="verify" data-project="${first.p.id}" data-id="${first.m.id}">Review ${h(first.m.title)} →</button>`:`<button class="btn btn-primary" data-action="nav" data-id="requests">View mentor requests →</button>`}</section>
@@ -453,7 +452,7 @@ function reviewQueuePage(){
  const tasks=allTasks.filter(x=>filter==='all'||x.p.id===filter);
  let html=top('Evidence review queue','Review submitted proof against the milestone objective.',badge(tasks.length+' awaiting review','orange'),'MENTOR WORKSPACE');
  html+='<section class="card"><div class="card-head"><h3>Submissions requiring a decision</h3><label class="bb-inline-filter">Project <select id="mentorReviewFilter"><option value="all">All projects</option>'+state.projects.map(p=>'<option value="'+p.id+'" '+(filter===p.id?'selected':'')+'>'+h(p.name)+'</option>').join('')+'</select></label></div>';
- html+=tasks.length?tasks.map(({p,m})=>'<article class="review-queue-row"><div class="row spread"><b>'+h(p.name)+' · '+h(m.title)+'</b>'+statusBadge(m.status)+'</div><p>'+h(m.evidence||'No evidence description supplied.')+'</p><small>Expected proof: '+h(m.why||'See milestone definition')+'</small><button class="btn btn-primary btn-sm" data-action="verify" data-project="'+p.id+'" data-id="'+m.id+'">Review submission →</button></article>').join(''):'<div class="empty">No submitted milestones are waiting for review.</div>';
+ html+=tasks.length?tasks.map(({p,m})=>'<article class="review-queue-row"><div class="row spread"><b>'+h(p.name)+' · '+h(m.title)+'</b>'+(m.reviewStatus==='changes_requested'?badge('Changes requested','orange'):statusBadge(m.status))+'</div><p>'+h(m.evidence||'No evidence description supplied.')+'</p><small>Expected proof: '+h(m.why||'See milestone definition')+'</small><button class="btn btn-primary btn-sm" data-action="verify" data-project="'+p.id+'" data-id="'+m.id+'">Review submission →</button></article>').join(''):'<div class="empty">No submitted milestones are waiting for review.</div>';
  return html+'</section>';
 }
 function interventionQueue(){
