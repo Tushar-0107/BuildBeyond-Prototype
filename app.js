@@ -211,9 +211,9 @@ function businessWorkspace(){
  <section class="card business-pipeline-card"><div class="card-head"><div><h3>Recent partnership activity</h3><p class="sub">Recorded in this browser's demo workspace.</p></div><button class="small-link" data-action="nav" data-id="buyerrequests">Open pipeline →</button></div>${pipeline.slice(-5).reverse().map(x=>`<div class="wb-feed-row"><span></span><div><b>${h(x.type||x.title||'Partnership record')}</b><small>${h(x.company||'Business demo')} · ${h(x.status||'Draft')}</small></div></div>`).join('')||'<div class="wb-empty">No partnership conversations yet. Start by evaluating a public project or posting a requirement.</div>'}</section>
  <p class="business-demo-note">Business identity, conversations and partnership records are illustrative local demo data, not verified companies or executed agreements.</p>`;
 }function studentOverview(){
- const p=active(),q=breakdown(p),tasks=p.milestones.filter(x=>x.status!=='verified'),next=tasks[0],ready=pitchEligible(p),stage=stageLabel(p);
+ const p=active(),q=breakdown(p),tasks=p.milestones.filter(x=>x.status!=='verified'),next=tasks[0],ready=pitchEligible(p),stage=p.stage||'Prototype';
  const stages=['Submitted','Prototype','Validation','Pilot','Scale'];
- const current=({submitted:0,prototype:1,validation:2,pilot:3,scale:4})[String(stage).toLowerCase()]??1;
+ const current=({submitted:0,prototype:1,build:1,engineering:1,validation:2,validate:2,pilot:3,scale:4,commercialisation:4,commercialization:4})[String(stage).toLowerCase()]??1;
  const health=continuationStatus(p);
  return `${top('Your project, moving forward.','One clear next step. The rest of your project detail stays within reach.',`<div class="interact">${projectSwitcher()}<button class="btn btn-secondary" data-action="modal" data-id="checkin">Share update</button></div>`)}
  <section class="lifeline-home card"><div class="lifeline-home-head"><div><span class="eyebrow">PROJECT LIFELINE · ${h(p.hackathon)}</span><h2>${h(p.name)}</h2><p>${h(p.tagline)}</p></div><div class="lifeline-home-status">${badge(health.label,health.tone)}<small>${h(health.reason)}</small></div></div>
