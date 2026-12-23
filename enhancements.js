@@ -33,14 +33,13 @@ function setTheme(theme){root.dataset.bbTheme=theme;localStorage.setItem(KEY,the
 function installTools(){
  const top=document.querySelector('.topbar .rolebox');if(!top||top.querySelector('.bb-tools'))return;
  const tools=document.createElement('div');tools.className='bb-tools';
- tools.innerHTML='<button class="bb-tool" type="button" data-bb="notifications" aria-label="Open activity and notifications" title="Activity">♧ <span class="bb-tool-label">Activity</span></button><button class="bb-tool" type="button" data-bb="theme" aria-label="Switch theme" title="Switch colour theme">◐ <span class="bb-tool-label" data-bb-theme-label>Dark theme</span></button>';
+ tools.innerHTML='<button class="bb-tool bb-theme-toggle" type="button" data-bb="theme" aria-label="Switch to dark theme" title="Switch appearance"><span class="bb-theme-icon" aria-hidden="true">◐</span><span class="bb-tool-label" data-bb-theme-label>Dark mode</span></button>';
  top.prepend(tools);
  tools.addEventListener('click',e=>{const b=e.target.closest('[data-bb]');if(!b)return;const a=b.dataset.bb;if(a==='notifications')openPanel('notifications');if(a==='theme'){setTheme(root.dataset.bbTheme==='midnight'?'editorial':'midnight');}});
 }
 function boot(){
  setTheme(root.dataset.bbTheme==='midnight'?'midnight':'editorial');
  installTools();
- setTheme(root.dataset.bbTheme==='midnight'?'midnight':'editorial');
  const observer=new MutationObserver(()=>installTools());observer.observe(app,{childList:true,subtree:true});
  
 }
