@@ -1,69 +1,80 @@
 # BuildBeyond workspace inventory and delivery notes
 
-## Architecture audit
+## Architecture
+
 - Static HTML shell: `index.html`.
-- Main application and product logic: `app.js` (single-page renderer, 133 named functions at audit time, seeded demo state and delegated interactions).
+- Main application and product logic: `app.js` (single-page renderer, seeded demo state, role route map, business rules, modal and delegated interactions).
 - Base visual system: `styles.css`.
 - Progressive enhancement: `enhancements.js` and `enhancements.css`.
-- Last-loaded product refinement layer: `workspace-polish.css`.
-- Browser product data: localStorage key `buildbeyond_product_v18`.
-- Theme preference: separate localStorage key `buildbeyond-theme-v2`.
-- No `package.json`, React runtime, component bundler or shared backend is present. Vercel serves static files from the repository root.
+- Product refinement and responsive role-workspace styles: `workspace-polish.css`.
+- Browser product data: `buildbeyond_product_v18`.
+- Theme preference: `buildbeyond-theme-v2`.
+- No React runtime, package manifest, bundler or shared backend. Vercel serves static files from the repository root.
 
-## Existing routes
+## Primary navigation after redesign
 
 ### Student
-Project Control Centre, Privacy & access, Workspace Centre, Project lifecycle, Overview, Business opportunities, Roadmap, Lifeline + Assistant, Evidence & progress, Pitch Room, Mentors and Project details/passport.
+Overview, Project Lifeline, Evidence Passport, Find mentors, Business opportunities and Pitch Readiness.
 
 ### Mentor
-Review Studio, Workspace Centre, Mentor desk, Student requests, Evidence & pitch review, Evidence review queue and My services.
+Review desk, Student requests, Review history and My services.
 
 ### Organizer
-Cohort Command Centre, Workspace Centre, Cohort overview, Intervention queue, Impact & validation, Final eligibility, Project statuses, Pitch & sale desk, Mentor access and Revenue & reports.
+Cohort command, Interventions, Project register, Final eligibility, Mentor allocation and Reports.
 
 ### Business
-Partnership Studio, Workspace Centre, Discover projects, Saved projects, Smart matching, Post requirements and Interests & meetings.
+Partnership home, Discover projects, Opportunity matching, Saved shortlist, Business requirements and Partnership pipeline.
 
-## Existing product capabilities retained
-Role preview, project switching, milestone planning, evidence submission and mentor verification, mentor requests, passport/privacy controls, opt-in business discovery, saved projects, business briefs, pilot and sponsorship proposals, Pitch Room consent and access gating, organizer endorsement, intervention prompts, activity history and CSV export.
+Contextual links preserve secondary routes for project details, roadmap, privacy, team ownership, pilot planning, validation, project control, pitch access and other existing workflows.
 
-## Changes in this implementation branch
-- Added a Student milestone Kanban board with Planned, Awaiting mentor review and Mentor verified columns.
-- Added native drag-and-drop between editable states and an equivalent labelled select + Move action for keyboard/touch users.
-- Student cannot move a milestone into Mentor verified; that column is locked. Moving into Awaiting mentor review requires a non-empty evidence description. Existing mentor verification workflow remains authoritative.
-- Added local notification read/unread presentation and a Mark all read action. Header count now reflects unread local activity rather than total activity.
-- Added project filtering to the Mentor review queue/Review Studio and signal filters to the Organizer intervention queue.
-- Added Ctrl/Cmd+K to open the existing command/search overlay and Escape handling for the active overlay.
-- Added responsive Kanban styling, dark-mode states, disabled-control contrast and reduced-motion handling.
-- Expanded design-system and architecture audit documentation.
+## Product capabilities retained
 
-## Architecture and interaction findings
-- Route selection is a role-specific route map rendered through `main()`; all workspaces share the same app shell and sidebar.
-- Most actions use one delegated `data-action` click handler. Input and change events are delegated separately; search, notification and detail overlays are additional app-level states.
-- The existing global search is an overlay, not a persistent search bar. The keyboard shortcut now exposes it without adding header clutter.
-- Several UI layers have accumulated over time. `workspace-polish.css` is intentionally last in the stylesheet order; new styles should use its token layer rather than adding further legacy overrides.
-- Notification history, task assignments, discussions and workspace additions are local browser state, not server-side collaboration.
+Role preview, project switching, milestone planning, evidence submission, mentor verification, mentor requests, passport/privacy controls, opt-in business discovery, saved projects, business briefs, pilot and sponsorship proposals, Pitch Room consent/access gates, organizer endorsement, intervention prompts, activity history and CSV export.
+
+## Changes on this branch
+
+- Student overview foregrounds the project journey, current status, one next action, evidence-state summary and a concise open-milestone list.
+- Student lifecycle navigation now opens Project Lifeline rather than a duplicate lifecycle dashboard.
+- Evidence Passport surfaces review states and mentor change requests with feedback beside the relevant milestone.
+- Mentor landing is a focused review desk with evidence awaiting review, student requests and local review history.
+- Mentor review dialog includes project context, milestone objective, submitted evidence, available session attachment, previous decisions, a review note and separate Verify / Request changes decisions.
+- Request changes keeps the milestone unverified, records mentor feedback and displays it to the student. Resubmitting evidence clears the prior request state.
+- Mentor recommendations show expertise overlap and reasons rather than opaque numeric fit scores.
+- Organizer Cohort Command Centre prioritizes operational follow-up, overdue milestones, pending evidence, paused projects and missing mentor allocation. Signals are explicitly human-reviewed prompts, not predictive risk scores.
+- Business home follows Discover → Evaluate → Connect → Pilot → Partnership and foregrounds opt-in projects, saved shortlist, open briefs and conversations.
+- Business project details and shortlist controls are connected to the existing modal and local saved-project state.
+- Business matching displays transparent sector, requirement-overlap, evidence and maturity signals; synthetic fit percentages are removed from the user-facing experience.
+- Role navigation is reduced to the highest-value destinations; secondary routes remain reachable from contextual actions.
+- Added responsive styles for redesigned workspaces, review details, match explanations and accessible focus states.
+
+## Interaction model
+
+- Main route selection is role-specific and rendered through `main()`.
+- Most actions use a delegated `data-action` click handler; form state uses delegated change/input handlers.
+- Search and notification overlays remain available, including the existing keyboard shortcut and Escape behavior.
+- Mutations remain within the existing local state and persistence flow. New controls do not claim external messaging, shared state or real scheduling.
 
 ## Prototype-only limitations
+
 - Role switching is a demo preview, not authentication or server-side authorization.
-- All new assignments, discussions, review history, announcements, session proposals, comparison selections and notification read states are local to one browser.
+- Announcements, review decisions, assignments, discussions, notifications and partnership records are local to one browser.
+- Evidence attachments are session-only; text/version metadata is local.
 - No real shared calendar, external invitations, real-time messaging, push/email notifications, secure persistent file storage, payment processing, OAuth or authenticated multi-user access.
-- Evidence attachment preview is session-only; evidence history stores text/version metadata, not file bytes.
-- Existing seeded people, project records and sample evidence are synthetic. Do not present them as verified real-world participants or outcomes.
+- Seeded projects, mentor profiles and evidence are synthetic.
 - GitHub lookup is conditional on the Next.js API route; the static demo cannot promise live sync.
 
 ## Production architecture roadmap
-1. **Identity and access:** server-side authentication, organization membership, role/permission model, audit events and tenant isolation.
-2. **Data:** relational database for users, teams, projects, milestones, evidence metadata, review decisions, cohort programmes and partnership records.
-3. **Evidence storage:** private object storage, signed upload/download URLs, malware scanning, retention and access logs.
-4. **Collaboration:** server-backed comments, notifications, invitation lifecycle and real-time updates.
-5. **Calendar:** OAuth-backed calendar availability and confirmed event creation, with explicit time-zone handling.
-6. **GitHub:** OAuth App/GitHub App, scoped repository permissions, webhook or scheduled sync, rate-limit handling and attribution.
-7. **Business partnerships:** consent/authorization workflow, confidential document rooms, due-diligence access logs and legal review.
-8. **Payments:** provider-hosted checkout, server-side webhook verification, refunds/tax/accounting controls; never store card details in the client.
-9. **Observability and operations:** structured logs, error monitoring, backups, incident response, privacy policy, data export/deletion and accessibility testing.
+
+1. Server-side authentication, organization membership, role/permission model, audit events and tenant isolation.
+2. Relational database for users, teams, projects, milestones, evidence metadata, review decisions, cohorts and partnership records.
+3. Private object storage, signed upload/download URLs, malware scanning, retention and access logs.
+4. Server-backed comments, notifications, invitation lifecycle and real-time updates.
+5. OAuth-backed calendar availability and confirmed event creation with time-zone handling.
+6. GitHub App/OAuth integration with scoped repository permissions, webhooks and rate-limit handling.
+7. Consent-based business document rooms, due-diligence access logs and legal review.
+8. Payment provider integration with server-side webhook verification and accounting controls.
+9. Structured logs, error monitoring, backups, incident response, privacy controls and accessibility regression.
 
 ## Verification status
-- Source wiring and JavaScript syntax are covered by GitHub Actions.
-- The milestone board and notification controls have static wiring assertions.
-- Browser visual QA, automated interaction regression, screen-reader testing and physical mobile/tablet testing remain required before production use.
+
+The source and route/action wiring were inspected through the connected GitHub repository. No workflow run was returned for the latest commit SHA. This is not browser QA: full role-by-role visual, interaction, keyboard, screen-reader and physical-device testing is still required.

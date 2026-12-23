@@ -87,3 +87,85 @@ Official Astryx documentation lists a React 19+ peer requirement and StyleX inte
 - Mentor, organizer and business workspaces retain their existing workflows and need further detailed visual/interaction refinement.
 - Full browser-level visual QA, screen-reader testing and real device regression remain necessary.
 - Production authentication, shared storage, persistent secure uploads and external integrations remain outside the static prototype.
+
+
+## Complete multi-workspace redesign implementation — December 2026
+
+### Student experience
+- Replaced the crowded overview with Project Lifeline, the actual project stage, one next action, evidence-state counts, concise continuation links and a short open-milestone list.
+- Retained detailed evidence calculations in dedicated evidence views rather than repeating charts on the landing screen.
+- Surfaced mentor change requests and their feedback inline with the relevant milestone.
+
+### Mentor experience
+- Replaced the general mentor landing dashboard with a review-first desk.
+- Prioritized the next evidence decision, pending submissions, student requests and review history.
+- Expanded the evidence review dialog with project context, milestone acceptance criteria, submitted evidence, available attachment access and previous decisions.
+- Added a distinct Request changes decision. A change request keeps evidence unverified, records mentor feedback and allows the student to resubmit. Verification remains a separate explicit mentor action.
+- Removed opaque numeric mentor-fit badges from recommendations and displayed matching expertise/reasons instead.
+
+### Organizer experience
+- Rebuilt the Cohort Command Centre around human follow-up prompts.
+- Added visible mentor allocation gaps, overdue milestone counts, evidence awaiting review and pitch-readiness totals.
+- Kept paused projects visible as team-declared pauses and made clear that heuristic signals are not risk predictions.
+- Kept cohort announcements and programme operations accessible.
+
+### Business experience
+- Rebuilt the business landing page around Discover → Evaluate → Connect → Pilot → Partnership.
+- Prioritized public projects, saved shortlist, open requirements and partnership conversations.
+- Made project evaluation and evidence signals more prominent while retaining consent-controlled access.
+- Kept all pipeline records labelled as local demo records.
+
+### Navigation and design
+- Reduced the visible sidebar items in each role to the most important destinations; secondary routes remain reachable through contextual links and the existing route map.
+- Added responsive styles for the redesigned mentor, organizer and business workspaces, review details and transparent mentor recommendations.
+- Continued using the existing design tokens and vanilla HTML/CSS/JavaScript architecture.
+
+### Integrity and limitations
+- Existing browser localStorage key, routes and product state model remain in place.
+- Role switching remains a preview, not authentication.
+- Session proposals, announcements, review records and partnership conversations remain local demo state.
+- File attachments are browser-session previews, not persistent secure uploads.
+- No production deployment or merge to main was performed.
+
+### Validation still required
+- Automated GitHub Actions checks should be inspected for the latest branch commit.
+- Browser-level QA across all four roles, mobile/tablet layouts, keyboard-only flows and screen readers remains necessary before production release.
+
+
+## Final implementation audit — 24 December 2026
+
+### UX issues addressed
+- **Crowded student landing page:** too many parallel KPIs, charts, rescue panels and repeated project status details. The overview now prioritizes project stage, one next action, evidence state and a short open-work list. Deeper calculations remain in dedicated evidence/insights views.
+- **Duplicate lifecycle entry points:** the primary Project Lifeline route now opens the focused blocker-to-recovery journey. Secondary roadmap and project-control views remain contextual destinations.
+- **Mentor workspace lacked a decisive first action:** the mentor home now prioritizes evidence awaiting review, with pending requests and review history secondary.
+- **Evidence review did not clearly distinguish a return from approval:** mentor review now supports Verify and Request changes as separate decisions. A change request preserves the unverified state and exposes mentor feedback on the student milestone.
+- **Opaque matching language:** mentor suggestions display relevant expertise reasons. Business matching explains sector, requirement overlap, evidence availability and maturity without showing an invented percentage.
+- **Organizer overview needed actionable signals:** the command centre surfaces overdue milestones, evidence awaiting review, paused projects and unassigned mentor prompts. Each is a human follow-up cue, not an automated risk score.
+- **Business home lacked a clear journey:** the landing experience now follows Discover → Evaluate → Connect → Pilot → Partnership and links into marketplace, matching, saved projects, briefs and pipeline.
+- **Excessive visible navigation:** each role's sidebar now shows a smaller set of high-value destinations; existing secondary routes remain available contextually.
+
+### Role-by-role delivery
+| Workspace | Main change | Important interactions |
+|---|---|---|
+| Student | Project Lifeline and Evidence Passport-first hierarchy | Project switching, evidence submission/revision, feedback visibility, mentor/opportunity/pitch links |
+| Mentor | Review-first desk | Evidence review dialog, attachment open when present, previous review history, Verify / Request changes |
+| Organizer | Cohort Command Centre | Attention signals, inspect project, prepare support, cohort configuration, local announcements, mentor allocation and reporting routes |
+| Business | Partnership home | Evaluate project details, save/remove shortlist, marketplace, explainable matching, briefs and partnership pipeline |
+
+### Signature experience status
+- **Project Lifeline:** surfaced as the main student continuation journey and primary navigation destination.
+- **Evidence Passport:** existing structured evidence history and review trail retained; review states and change-request feedback are more visible.
+- **Smart Mentor Matching:** expertise reasons replace the user-facing numeric fit badge. This remains deterministic keyword/skill matching, not an AI model.
+- **Opportunity Match Engine:** business matching explains requirement/sector/evidence/maturity signals. Internal ordering is heuristic; no compatibility percentage is presented.
+- **Pitch Readiness Studio:** existing separate completion, mentor approval, organizer endorsement, ownership and team publication-consent gates remain intact. Missing items continue to be shown in the existing checklist.
+
+### Integrity and architecture
+- Existing vanilla HTML/CSS/JavaScript architecture, localStorage product key, static Vercel setup and existing state model are preserved.
+- No React/StyleX dependency or parallel build system was introduced.
+- Existing synthetic data and local-only behavior remain clearly labelled. No external message, calendar event, partnership, payment or secure upload is claimed.
+- No merge to `main` or production deployment was performed.
+
+### Validation boundary
+- Source functions, route mappings, action handlers, style tokens and documentation were inspected through the GitHub repository connector.
+- No GitHub Actions workflow run was returned for the latest commit when queried.
+- Automated browser tests, visual screenshots, assistive-technology checks and physical device tests were not executed in this environment. They remain release gates, not completed claims.
