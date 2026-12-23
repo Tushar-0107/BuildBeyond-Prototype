@@ -384,3 +384,7 @@ textarea:focus-visible, [tabindex]:focus-visible {
 :root[data-bb-theme="midnight"] .content :is(.chart-legend,.legend,.metric-line span,.task-meta,.task-evidence) { color:#c0ccda!important; }
 @media(max-width:900px){.bb-kanban{grid-template-columns:1fr;}.bb-kanban-column{min-height:0}.bb-kanban-card{grid-template-columns:minmax(0,1fr);}}
 @media(prefers-reduced-motion:reduce){.bb-kanban-column,.bb-kanban-card{transition:none!important}}
+
+
+.skip-link { position:fixed; z-index:3000; top:10px; left:10px; padding:10px 14px; transform:translateY(-160%); border-radius:8px; background:#203a57; color:#fff; font-weight:700; box-shadow:0 4px 18px rgba(0,0,0,.18); }
+.skip-link:focus { transform:translateY(0); }
